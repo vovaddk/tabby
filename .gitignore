@@ -1,0 +1,32 @@
+# dependencies
+node_modules
+
+# next.js
+.next
+out
+build
+next-env.d.ts
+*.tsbuildinfo
+
+# databases (local SQLite files)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# env files (only the example is committed)
+.env*
+!.env.example
+
+# testing
+coverage
+test-results
+playwright-report
+blob-report
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel
+.tmp
