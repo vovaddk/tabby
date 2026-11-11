@@ -63,7 +63,7 @@ async function loadBalances(db: DB, groupId: string, memberIds: readonly string[
 
 async function memberRows(db: DB, groupId: string) {
   return db
-    .select({ id: users.id, name: users.name, email: users.email })
+    .select({ id: users.id, name: users.name })
     .from(memberships)
     .innerJoin(users, eq(users.id, memberships.userId))
     .where(eq(memberships.groupId, groupId))

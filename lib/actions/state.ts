@@ -25,5 +25,8 @@ export function toActionState(error: unknown): ActionState {
 /** Only same-site relative paths, so `?next=` cannot redirect off-site. */
 export function safeNext(value: FormDataEntryValue | null, fallback = "/dashboard") {
   const s = typeof value === "string" ? value : "";
-  return s.startsWith("/") && !s.startsWith("//") && !s.startsWith("/\\") ? s : fallback;
+  // Browsers strip tabs/newlines and treat "\" as "/", so prefix checks alone allow "/\t/evil.com".
+  if (!s.startsWith("/") || /[\u0000-\u001f\u007f\\]/.test(s)) return fallback;
+  const url = new URL(s, "http://tabby.invalid");
+  return url.origin === "http://tabby.invalid" ? url.pathname + url.search + url.hash : fallback;
 }
